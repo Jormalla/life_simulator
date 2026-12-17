@@ -1,5 +1,8 @@
 package organs;
 
+import config.Config;
+import exceptions.InvalidValueException;
+
 /**
  * Simulate a heart
  * heart
@@ -15,8 +18,8 @@ public class heart extends Organ {
 
     public heart(double capacity, int chambers){
         this("Corazón", "Bombear sangre al resto del organismo");
-        this.capacity = capacity;
-        this.chambers = chambers;
+        setCapacity(capacity);
+        setChambers(chambers);
     }
 
     public double getCapacity() {
@@ -24,6 +27,9 @@ public class heart extends Organ {
     }
 
     public void setCapacity(double capacity) {
+         if (capacity < 0) {
+            throw new InvalidValueException("No se puede poner un número inferior a 0 para la capacidad en litros del corazón");
+        }
         this.capacity = capacity;
     }
 
@@ -32,8 +38,10 @@ public class heart extends Organ {
     }
 
     public void setChambers(int chambers) {
+        if (chambers < Config.MIN_CHAMBERS) {
+            throw new InvalidValueException("No se puede poner un número inferior a " + Config.MIN_CHAMBERS + "para las cámaras del corazón");
+        }
         this.chambers = chambers;
     }
-    
     
 }
