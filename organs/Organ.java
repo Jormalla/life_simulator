@@ -5,15 +5,18 @@ import config.Config;
  * Class which simulate an organ
  * Organ
  */
-public class Organ {
+public abstract class Organ implements Runnable {
     private String name;
     private String functions;
     private int health;
+    private Thread functioning;
 
     public Organ(String name, String functions){
         this.name = name;
         this.functions = functions;
         this.health = Config.MAX_HEALTH;
+        this.functioning = new Thread(this);
+        this.functioning.start();
     }
 
     public String getName() {
@@ -38,6 +41,13 @@ public class Organ {
 
     public void setHealth(int health) {
         this.health = health;
+    }
+
+    public abstract void function();
+    
+    @Override
+    public void run() {
+        function();
     }
     
 }

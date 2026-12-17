@@ -7,10 +7,10 @@ import exceptions.InvalidValueException;
  * Simulate a heart
  * heart
  */
-public class Heart extends Organ implements Runnable{
+public class Heart extends Organ {
 
-    double capacity;
-    int chambers;
+    private double capacity;
+    private int chambers;
 
     private Heart(String name, String functions) {
         super(name, functions);
@@ -45,9 +45,9 @@ public class Heart extends Organ implements Runnable{
     }
 
     @Override
-    public void run() {
+    public void function() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'run'");
+        throw new UnsupportedOperationException("Unimplemented method 'function'");
     }
     
 }
