@@ -7,4 +7,7 @@ public class Config {
 
     // =========== HEART============= //
     public static final int MIN_CHAMBERS = 1;
+
+    // =========== TIME ========== //
+    public static final int MINUTE = 60;
 }

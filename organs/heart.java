@@ -11,15 +11,17 @@ public class Heart extends Organ {
 
     private double capacity;
     private int chambers;
+    private int beatsPerMinute;
 
     private Heart(String name, String functions) {
         super(name, functions);
     }
 
-    public Heart(double capacity, int chambers){
+    public Heart(double capacity, int chambers, int beatsPerMinute) {
         this("Corazón", "Bombear sangre al resto del organismo");
         setCapacity(capacity);
         setChambers(chambers);
+        this.beatsPerMinute = beatsPerMinute;
     }
 
     public double getCapacity() {
@@ -27,8 +29,9 @@ public class Heart extends Organ {
     }
 
     public void setCapacity(double capacity) {
-         if (capacity <= 0) {
-            throw new InvalidValueException("No se puede poner un número inferior o igual 0 para la capacidad en litros del corazón");
+        if (capacity <= 0) {
+            throw new InvalidValueException(
+                    "No se puede poner un número inferior o igual 0 para la capacidad en litros del corazón");
         }
         this.capacity = capacity;
     }
@@ -39,15 +42,42 @@ public class Heart extends Organ {
 
     public void setChambers(int chambers) {
         if (chambers < Config.MIN_CHAMBERS) {
-            throw new InvalidValueException("No se puede poner un número inferior a " + Config.MIN_CHAMBERS + "para las cámaras del corazón");
+            throw new InvalidValueException(
+                    "No se puede poner un número inferior a " + Config.MIN_CHAMBERS + "para las cámaras del corazón");
         }
         this.chambers = chambers;
     }
 
+    public int getBeatsPerMinute() {
+        return beatsPerMinute;
+    }
+
+    public void setBeatsPerMinute(int beatsPerMinute) {
+        this.beatsPerMinute = beatsPerMinute;
+        if (this.beatsPerMinute == 0) {
+            setHealth(0);
+        }
+    }
+
+    private int waitTime() {
+        return (Config.MINUTE / getBeatsPerMinute()) * 1000;
+    }
+
+    private String beat() throws InterruptedException {
+        Thread.sleep(waitTime());
+        return "Pum - Pum";
+    }
+
     @Override
     public void function() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'function'");
+        try {
+            while (getHealth() > 0) {
+                System.out.println(beat());
+            }
+        }catch (InterruptedException e){
+            System.out.println("Se interrumpió el corazón");
+        }
+       
     }
-    
+
 }
