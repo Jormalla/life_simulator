@@ -7,16 +7,16 @@ import exceptions.InvalidValueException;
  * Simulate a heart
  * heart
  */
-public class heart extends Organ {
+public class Heart extends Organ implements Runnable{
 
     double capacity;
     int chambers;
 
-    private heart(String name, String functions) {
+    private Heart(String name, String functions) {
         super(name, functions);
     }
 
-    public heart(double capacity, int chambers){
+    public Heart(double capacity, int chambers){
         this("Corazón", "Bombear sangre al resto del organismo");
         setCapacity(capacity);
         setChambers(chambers);
@@ -27,8 +27,8 @@ public class heart extends Organ {
     }
 
     public void setCapacity(double capacity) {
-         if (capacity < 0) {
-            throw new InvalidValueException("No se puede poner un número inferior a 0 para la capacidad en litros del corazón");
+         if (capacity <= 0) {
+            throw new InvalidValueException("No se puede poner un número inferior o igual 0 para la capacidad en litros del corazón");
         }
         this.capacity = capacity;
     }
@@ -42,6 +42,12 @@ public class heart extends Organ {
             throw new InvalidValueException("No se puede poner un número inferior a " + Config.MIN_CHAMBERS + "para las cámaras del corazón");
         }
         this.chambers = chambers;
+    }
+
+    @Override
+    public void run() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'run'");
     }
     
 }
